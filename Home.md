@@ -2,7 +2,7 @@
 
 Welcome to the HTME Wiki. Our docs are all hosted here.
 
-The Hypertext Markup Engine is a HTML5 code generator. It is simple and Pythonic.
+The Hypertext Markup Engine is a HTML5 code generator that is simple and Pythonic.
 
 The [source is available][1] as a [GPL3 licensed][2], documented, doctested, 60K file (`htme.py`) that works with all modern versions of Python 2 and 3. HTME only depends on the Standard Library, so you can just copy the file into your project to get started.
 
