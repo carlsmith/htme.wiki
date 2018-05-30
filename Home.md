@@ -1,6 +1,6 @@
 # The Hypertext Markup Engine
 
-This wiki hosts all of the docs for HTME, the Pythonic HTML5 code generator.
+The is the wiki for HTME, the Pythonic HTML5 code generator.
 
 HTME is [GPL3 licensed][1] and works with all modern versions of Python 2 and 3. It is available as a single file (`htme.py`) with no dependencies (beyond the Standard Library), so you can just drop the file into your project and start using it.
 
