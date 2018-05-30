@@ -66,7 +66,7 @@ If you assign more than one child to an index, all of the children are inserted 
 
 #### Equality Operators
 
-When elements are compared for equality (using the `==` and `!=` operators), it is their HTML string representations that are actually compared. Attributes are rendered deterministically (the names are sorted alphabetically), so this always works:
+When elements are compared for equality (using the `==` and `!=` operators), it is their HTML string representations that are actually compared. Attributes are rendered deterministically (the names are sorted asciibetically), so this always works:
 
 ``` python
 >>> DIV({'class': 'A', 'id': 'B'}) == DIV({'id': 'B', 'class': 'A'})
