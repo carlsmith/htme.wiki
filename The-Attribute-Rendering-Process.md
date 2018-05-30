@@ -44,7 +44,8 @@ Attribute names that begin with a dollar, are shorthand [*data attributes*][1]. 
 ## Determinism
 
 Attribute names are rendered with the names sorted (asciibetically) to make rendering deterministic. The element attributes are rendered first, with the data attributes after them:
-``` python
+
+```
 >>> DIV({"id": "selected", "$mass": 145.34, "class": "product", "$price": 50})
 <div class="product" id="selected" data-price="50" data-mass="145.34"></div>
 ```
