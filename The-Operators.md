@@ -96,7 +96,7 @@ element[:]  # a list of every child
 element[2:] # a list of all but the first two children
 ```
 
-Slice operations actually evaluate to an instance of `Children`, which is a pure superset of `list`. Instances of `Children` do everything that lists do, but also support all of the element operators, operating on every element in the slice. For example, the following statement updates the `class` attribute of each child of `element`, except the first two:
+Slice operations actually evaluate to an instance of `Nodes`, which is a pure superset of `list`. Instances of `Nodes` do everything that lists do, but also support the element operators, operating on every element in the slice. For example, the following statement updates the `class` attribute of each child of `element`, except the first two:
 
 ``` python
 element[2:] **= {"class": "button"}
