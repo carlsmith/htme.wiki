@@ -1,4 +1,4 @@
-Rendering attributes does not affect the attributes or the container they are in. However, the names and values are processed automatically as they are rendered.
+Rendering attributes does not affect the attributes or the container they are in (rendering never mutates anything). However, the names and values are processed automatically as they are rendered.
 
 ## Null Attributes
 
