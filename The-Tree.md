@@ -25,9 +25,10 @@ doc *= DIV, DIV, DIV
 You cannot operate on the tree’s attributes (it does not have any). Similarly, you cannot operate on the children of a void element. You do not need to remember these restrictions though, as you will not normally attempt irrational operations, like appending a child to a BR element. Even if you did, the exceptions would be logical:
 
 ```
->>> BR() *= P
+>>> br = BR()
+>>> br *= P
 Traceback (most recent call last):
-  File "docs.py", line 3, in <module>
-    BR() *= P
+  File "docs.py", line 2, in <module>
+    br *= P
 TypeError: unsupported operand type(s) for *=: 'BR' and 'P'
 ```
