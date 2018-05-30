@@ -1,10 +1,6 @@
+Elements are just mutable containers that can be rendered as HTML. That idea is where HTME began. We use constructor functions to initialize elements and use operators to mutate them.
 
-Keep in mind that (mutating the containers that hold its attributes or children). Operations that replace the attributes or children replace the contents of the container, not the container itself.
-
-The idea that elements and documents are just mutable containers that can be rendered as HTML is where HTME began. It is really important for the containers that the elements are constructed from to be mutated in place.
-
-
-The four most important are *update children*, *replace children*, *update attributes* and *replace attributes*.
+The four most important operators are *update children*, *replace children*, *update attributes* and *replace attributes*.
 
 You can append one or more children to an element like this:
 
@@ -12,7 +8,7 @@ You can append one or more children to an element like this:
 element *= childA, childB, childC …
 ```
 
-You can replace all of the children of an element with one or more elements like this:
+You can replace all of an element's children with one or more new children like this:
 
 ``` python
 element /= childA, childB, childC …
@@ -24,12 +20,11 @@ You can update one or more of an element's attributes like this:
 element **= { A: value, B: value, C: value … }
 ```
 
-And, you can replace all of the attributes of an element with one or more attributes like this:
+And, you can replace all of the attributes of an element with one or more new attributes like this:
 
 ``` python
 element //= { A: value, B: value, C: value … }
 ```
-The mnemonic maps one star to child arrays and two stars to attributes dicts, then swaps any stars for slashes to replace (not update) the items in the container.
 
 #### Square Bracket Operators
 
