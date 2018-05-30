@@ -15,7 +15,7 @@ The inverse is also true: Elements inherit a `__repr__` method that returns the 
 
 Naturally, you can also evaluate an element directly in the interpreter:
 
-``` python
+```
 >>> DIV({'class': 'selected'}, 'spam')
 <div class="selected">spam</div>
 ```
