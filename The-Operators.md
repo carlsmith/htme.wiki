@@ -30,12 +30,13 @@ element //= { A: value, B: value, C: value … }
 
 You can use square brackets to reference and assign to the attributes of an element by key:
 
-``` python
->>> p = P()
->>> p['id'] = 'synopsis'
->>> print(p)
+```
+>>> paragraph = P()
+>>> paragraph['id'] = 'synopsis'
+>>> paragraph
 <p id="synopsis"></p>
->>> p['id']
+
+>>> paragraph['id']
 'synopsis'
 ```
 
