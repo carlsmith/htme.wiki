@@ -1,5 +1,3 @@
-Each element's attributes are contained within in instance of `Pairs`, which extends `dict` with a `tuple` method that simplifies the rendering process. Users do not really care about this. It acts just like a dict.
-
 Rendering attributes does not affect the attributes or the container they are in. However, the names and values are processed automatically as they are rendered.
 
 ## Null Attributes
