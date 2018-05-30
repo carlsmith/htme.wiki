@@ -8,7 +8,7 @@ class Bullets(UL):
         self.attributes, children = self.signature(signature)
         self.children = Children(LI(child) for child in children)
 
-Bullets("Coffee", "Tea", "Milk") # <ul><li>Coffee</li><li>Tea</li><li>Milk</li></ul>
+Bullets("Coffee", "Tea", "Milk")
 ```
 
 Note: HTME bundles a collection of generic magic elements (`Comment`, `Legacy`, `Favicon`, `Mobicon`, `Anchor`, `Style` and `Logic`).
