@@ -4,14 +4,14 @@ Doctests might not suit every project, but they work well for testing a modular 
 
 ## The Tests
 
-Doctests work like an interactive interpreter session, and HTME rendering is deterministic, so we can just evaluate an element and provide the expected HTML equivalent, and `doctest` checks that they match. For example, we can include the following code in a docstring, and `doctest` will check that the expression after the prompt (`>>>`) generates the output on the following line:
+Doctests work like an interactive interpreter session. As HTME rendering is deterministic, we can just evaluate an element and provide its HTML equivalent. The `doctest` module checks that they match. For example, we can include the following code in a docstring, and `doctest` will check that the expression after the prompt (`>>>`) generates the output on the following line:
 
 ```
 >>> DIV({"class": "button"})
 <div class="button"></div>
 ```
 
-Using `doctest` keeps things simple, with everything in one place, and makes it easier to contribute to the project.
+Using `doctest` keeps things simple, with each block of code and its tests in the same place. It also makes it easy for new contributors to update the test suite when they edit something.
 
 ## The Test File
 
