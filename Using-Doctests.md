@@ -15,9 +15,9 @@ Using `doctest` keeps things simple, with each block of code and its tests in th
 
 ## The Test File
 
-To save have example HTML documents in the docstrings, we have an external file (`test.htme`) that is still being developed. It currently contains one HTML document (it will soon contain a collection of them) which is used to test the engine's output against.
+All of the `Engine` methods are doctested inline. We also want to check the engine's output against complete documents to make sure everything comes together exactly as we expect. The deterministic rendering process makes this simple (compare two strings for equality), so we can still use `doctest` to ensure that a generated doc matches a test doc.
 
-All of the `Engine` methods are already doctested, but we still want to make sure the output all comes together exactly as we expect. The deterministic rendering process makes this simple (compare two strings for equality), so we still use `doctest` to ensure the generated docs match the test docs.
+To avoid having a bunch of complete HTML documents in the docstrings, we have an external file (`test.htme`) that is used to test the engine's output against. The test file is still being developed. It currently only contains one document, but will contain a collection of them soon.
 
 ## The Runner
 
