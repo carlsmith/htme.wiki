@@ -1,4 +1,4 @@
-The project uses [the `doctest` module][1] from the Standard Library for all of its tests.  Most of the docstrings in `htme.py` include simple inline tests which double as examples of how the API works.
+The project uses the [`doctest`][1] module from the Standard Library for all of its tests.  Most of the docstrings in `htme.py` include simple inline tests which double as examples of how the API works.
 
 Doctests might not suit every project, but they work well for testing a modular code generator.
 
