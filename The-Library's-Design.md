@@ -39,7 +39,7 @@ HTME defines four abstract element classes:
   - Used to define comments and CDATA. Only supports children and child operators.
   - Renders its opening tag, its children then its closing tag.
 - VoidElement
-  - Used to define IMG, BR etc. Supports tagnames, attributes and attribute operators).
+  - Used to define IMG, BR etc. Supports tagnames, attributes and attribute operators.
   - Renders using this template: `<tagname attributes>`
 - NormalElement
   - Used to define DIV, SECTION etc. Supports tagnames, attributes, children and all operators.
