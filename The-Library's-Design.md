@@ -11,7 +11,7 @@ ie_version: edge
 scale: 1
 ```
 
-The HEAD and BODY elements each end with a flat list of zero or more directive elements, which are used to load CSS and JavaScript files. Only the guts of the BODY element is a tree of elements.
+The HEAD and BODY elements each end with a flat list of zero or more directive elements, which are used to load CSS and JavaScript files. Only the guts of the BODY element is a tree.
 
 ## The Engine
 
