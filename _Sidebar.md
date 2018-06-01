@@ -1,4 +1,4 @@
-- [Not Another HTML Generator](https://github.com/carlsmith/htme/wiki/Not-Another-HTML-Generator)
+- [Why This Exists](https://github.com/carlsmith/htme/wiki/Not-Another-HTML-Generator)
 - [Separating Concerns](https://github.com/carlsmith/htme/wiki/Separation-of-Concerns)
 - [Comparison: Jinja 2](https://github.com/carlsmith/htme/wiki/Comparison-with-Jinja-2)
 - [Comparison: Stan](https://github.com/carlsmith/htme/wiki/Comparison-with-Stan)
