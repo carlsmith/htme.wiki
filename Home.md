@@ -1,12 +1,10 @@
 # The Hypertext Markup Engine
 
-This is the wiki for HTME, the Pythonic HTML5 code generator.
+This is the wiki for HTME, the Pythonic HTML5 code generator. There are short articles about all sorts of stuff, from library features to the reasons for certain aspects of the design.
 
-This wiki contains short articles about all sorts of stuff, from library features to the reasons for certain aspects of the design.
+Everyone should quickly read [the project README][1] first.
 
-If you are new to HTME, you should read [the project README][1].
-
-Our [source code][2] is optimized for readability, and is fully documented with commentary.
+Our [source code][2] is readable and fully documented with commentary.
 
 Most of the docstrings in `htme.py` include tests that double as examples of how things work (written just like an interactive interpreter session).
 
