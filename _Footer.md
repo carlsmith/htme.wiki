@@ -1,1 +1,1 @@
-HTME | The Hypertext Markup Engine (*Simple, Pythonic HTML Code Generation*)
+HTME | The Hypertext Markup Engine | Simple, Pythonic HTML Code Generation
