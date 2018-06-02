@@ -39,32 +39,65 @@ All four types of element (special, void, normal and foreign) are implemented as
 
 ## Element Methods
 
-For simple convenience, we extend all elements with `freeze` and `write` methods, along with a set of operators. Which operators an elements has depends on the type of element it is.
+For simple convenience, we extend all elements with `freeze` and `write` methods, which are explained elsewhere.
 
-The operators are internally implemented as two mixins. One defines the operators for elements with attributes (void elements), the other defines the operators for elements with children (special elements). Those elements that have attributes and children (normal elements and foreign elements) simply use both mixins.
+As well as `freeze` and `write`, elements have a set of methods for mutating the element's internal containers, which are all implemented as overloaded operators. Which operators an elements has depends on which type of element it is.
+
+There a two sets of operators, internally implemented as a pair of mixins. One mixin defines the operators for elements with attributes (like void elements). The other mixin defines the operators for elements with children (like special elements). Those elements that have attributes and children (like normal elements and foreign elements) simply use both mixins.
 
 ## The Hierarchy
 
-HTME defines four abstract element classes, one for each type of element (special, void, normal and foreign). The abstract class that an element's concrete class is derived from determines whether the element has a tagname or attributes or children, which of the two sets of operators it supports (or both), and its grammar.
+HTME defines four *abstract* element classes, one for each type of element (special, void, normal and foreign). Users do not interact with these classes directly, but being aware of them helps with understanding how the library works.
 
-The four abstract element classes are listed below with details of how they work:
+The abstract class that an element's concrete class is derived from determines whether the element has a tagname or attributes or children, which of the two sets of operators it supports (or both), and the grammar it uses when it is rendered.
 
-- `SpecialElement`
-  - This class only exists cover a couple of edge cases (comments and CDATA).
-  - It only supports children and child operators.
-  - These elements have unique `opener` and `closer` attributes that define their tags.
-  - Renders by simply concatenating the `opener`, the `children` and the `closer`.
-- `VoidElement`
-  - Used to define `IMG`, `BR` etc. Supports tagnames, attributes and attribute operators.
-  - Renders using this template: `<tagname attributes>`
-- `NormalElement`
-  - Used to define `DIV`, `SECTION` etc. Supports tagnames, attributes, children and all operators.
-  - Renders using this template: `<tagname attributes>children</tagname>`
-- `ForeignElement`
-  - Used to define all SVG and MathML elements except DESC (which is a normal element).
-  - Elements that are both HTML5 and SVG elements are all defined as normal elements.
-  - Supports tagnames, attributes, children and all operators.
-  - Renders using the normal element template when the element has children.
-  - Renders using this template when the element has no children: `<tagname attributes/>`
+### The `SpecialElement` Class
 
-All of the concrete element classes (`DIV`, `ASIDE`, `P` etc) inherit from exactly one of the abstract element classes. None of the concrete element classes implement anything beyond defining their tagname. Each of their bodies just contains a pass statement.
+The `SpecialElement` class only exists cover a couple of edge cases (comments and CDATA).
+
+This class supports children (with the child operators), though these elements often only contain a single text node in practice.
+
+These elements have unique `opener` and `closer` attributes that define their opening and closing tags, and a rendered by simply concatenating the `opener`, the `children` and the `closer` together.
+
+Users only really need to know about the `Comment` and `CData` classes, which wrap their children in the appropriate opening and closing tags.
+
+### The `VoidElement` Class
+
+The `VoidElement` class is used to define `IMG`, `BR` et cetera (regular elements that cannot have children).
+
+This class supports attributes (with the attribute operators).
+
+The class uses this template for rendering: `<tagname attributes>`
+
+### The `NormalElement` Class
+
+The `NormalElement` class is used to define `DIV`, `SECTION` et cetera (regular elements that can have children).
+
+This class supports attributes and children (with both sets of operators).
+
+The class uses this template for rendering: `<tagname attributes>children</tagname>`
+
+### The `ForeignElement` Class
+
+The `ForeignElement` class is used to define all SVG and MathML elements, with two exceptions:
+
+- SVG elements that share a tagname with HTML5 elements (A, TITLE, SCRIPT and STYLE).
+- The DESC element.
+
+The A, TITLE, SCRIPT, STYLE and DESC elements are all implemented as normal elements, which makes sense in practice.
+
+This class supports tagnames and attributes (with both sets of operators).
+
+The class uses the same template as normal elements when the element has children.
+
+The class uses this template when it has no children: `<tagname attributes/>`
+
+## The Concrete Element Classes
+
+The *concrete* element classes (`DIV`, `ASIDE`, `RECT`, `CIRCLE` et cetera) are the classes you actually create instances of (abstract classes only exist to be inherited from).
+
+All of the concrete element classes inherit from exactly one abstract class, and none of the concrete element classes implement anything beyond their tagname. Each of their bodies just contains a pass statement, so they inherit all of their functionality from their abstract class.
+
+Now that you understand how the abstract classes work, you no longer need to think about them. In practice, you always use the concrete element classes, which are intuitive. You just naturally never want to append children to a BR or LINK tag, or assign attributes to a comment. Each element will do the things you naturally want it to do, and raise appropriate errors if you try something irrational.
+
+You do not need to think about how elements are rendered either. You just mutate their containers, and the element uses the correct grammar automatically.
