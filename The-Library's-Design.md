@@ -11,7 +11,7 @@ ie_version: edge
 scale: 1
 ```
 
-The HEAD and BODY elements each end with a flat list of zero or more directive elements, which are used to load CSS and JavaScript files. Only the guts of the BODY element is a tree.
+The head ends with a list of zero or more elements, which are used to load CSS and JavaScript files before the body is parsed (the *installation*). The BODY element ends with a similar list, for loading resources after the body is parsed (the *augmentation*). Only the guts of the body is ever a tree of nested elements.
 
 ## The Engine
 
