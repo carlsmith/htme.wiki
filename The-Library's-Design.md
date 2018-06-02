@@ -1,6 +1,6 @@
 HTML documents have a doctype tag, followed by a HTML element that contains the document. The HTML element always has two children, a HEAD element that contains the document's metadata, and a BODY element that contains its content.
 
-The HEAD and BODY elements are normally thought of as trees of recursively nested child elements. In practice though, the HEAD actually only contains a flat list of elements that are essentially *directives*. The HEAD element could potentially be expressed as a simple hash of properties, something like this:
+The HEAD and BODY elements are normally thought of as trees of recursively nested child elements. In practice though, the HEAD actually only contains a flat list of elements that are essentially *directives*. The HEAD element uses HTML syntax, but could potentially be expressed as a simple hash of properties, something like this:
 
 ```
 title: HTME Docs
