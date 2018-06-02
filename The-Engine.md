@@ -1,12 +1,6 @@
-HTME recognises that the doctype, HTML, HEAD and BODY elements are just boilerplate, and all of the elements inside the HEAD element, as well as the LINK and SCRIPT elements at the end of the BODY element, are expressed using HTML syntax, but they never contain trees of children. This allows us to treat them as two simple lists of *directives*, one at the start of the document, and one at the end.
+The engine constructs all of the boilerplate and *directive elements*, based on the state of its attributes. The attributes have sensible defaults, so you normally only need to interact with a few of them to configure an engine to generate a particular document.
 
-Automatically generating the boilerplate and directive elements obviously saves you having to type them all out, but it also means you no longer have to remember a long and growing list of dull technicalities.
-
-## The Directive Attributes
-
-The engine constructs all of the boilerplate and directive elements, based on the state of the *directive attributes*. They are the only attributes the `Engine` class defines. They all have sensible defaults, so you normally only need to interact with a few of them.
-
-Note: Every directive attribute can also be passed as a keyword argument to the engine's constructor. It takes no other arguments.
+The engine's constructor has no required arguments, but can take any of the engine's attributes as keyword arguments.
 
 This is a list of the main directive attributes, their defaults and short descriptions:
 
