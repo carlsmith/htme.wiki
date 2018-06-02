@@ -52,8 +52,8 @@ The four abstract element classes are listed below with details of how they work
 - SpecialElement
   - This class only exists cover a couple of edge cases (comments and CDATA).
   - It only supports children and child operators.
-  - Has unique `opener` and `closer` attributes that define its opening and closing tags.
-  - Renders its `opener`, then its children then its `closer`.
+  - These elements have unique `opener` and `closer` attributes that define their tags.
+  - Renders by simply concatenating the `opener`, the `children` and the `closer`.
 - VoidElement
   - Used to define IMG, BR etc. Supports tagnames, attributes and attribute operators.
   - Renders using this template: `<tagname attributes>`
