@@ -49,20 +49,20 @@ HTME defines four abstract element classes, one for each type of element (specia
 
 The four abstract element classes are listed below with details of how they work:
 
-- SpecialElement
+- `SpecialElement`
   - This class only exists cover a couple of edge cases (comments and CDATA).
   - It only supports children and child operators.
   - These elements have unique `opener` and `closer` attributes that define their tags.
   - Renders by simply concatenating the `opener`, the `children` and the `closer`.
-- VoidElement
-  - Used to define IMG, BR etc. Supports tagnames, attributes and attribute operators.
+- `VoidElement`
+  - Used to define `IMG`, `BR` etc. Supports tagnames, attributes and attribute operators.
   - Renders using this template: `<tagname attributes>`
-- NormalElement
-  - Used to define DIV, SECTION etc. Supports tagnames, attributes, children and all operators.
+- `NormalElement`
+  - Used to define `DIV`, `SECTION` etc. Supports tagnames, attributes, children and all operators.
   - Renders using this template: `<tagname attributes>children</tagname>`
-- ForeignElement
+- `ForeignElement`
   - Used to define all SVG and MathML elements except DESC (which is a normal element).
-  - Elements that are HTML5 and SVG elements are all defined as normal elements.
+  - Elements that are both HTML5 and SVG elements are all defined as normal elements.
   - Supports tagnames, attributes, children and all operators.
   - Renders using the normal element template when the element has children.
   - Renders using this template when the element has no children: `<tagname attributes/>`
