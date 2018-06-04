@@ -1,6 +1,6 @@
 # The Hypertext Markup Engine Wiki
 
-This wiki collects all of the documentation for HTME, the Pythonic HTML5 code generator.
+This wiki hosts all of the documentation for HTME, the Pythonic HTML5 code generator.
 
 ## Getting Information
 
