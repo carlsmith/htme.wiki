@@ -8,7 +8,7 @@ Using Python to define a domain specific dialect allows you to use the full powe
 
 ## The Engine
 
-Another obvious advantage that HTME offers over other libraries is that it generates most of the document (including the doctype, the HEAD and BODY elements, everything inside the HEAD element, and all of the resource loading elements at the end of the BODY element), from user friendly attributes, like `title`, `author` and `scale`. You only need to build the guts of the BODY element manually.
+Another obvious advantage that HTME offers over other libraries is that it generates most of the document (including the doctype, the HEAD and BODY elements and the *directive elements* (everything inside the HEAD element, and all of the resource loading elements at the end of the BODY element)), from user friendly attributes, like `title`, `author` and `scale`. You only need to build the guts of the BODY element manually.
 
 ## The Elements
 
