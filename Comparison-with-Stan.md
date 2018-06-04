@@ -1,5 +1,3 @@
-> Flat is better than nested.
-
 Stan and Brevè are the only other libraries that I know of that generate HTML using a Python DSL. However, you still need to build the entire document manually, in this case, from s-expressions, defined using recursively nested lists and tuples. This is a typical Brevé example (based on [the project README][1]):
 
 ``` python
