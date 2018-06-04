@@ -1,10 +1,8 @@
-HTML documents consist of a doctype tag, followed by an HTML element that contains the actual document.
+HTML documents consist of a doctype tag, followed by an HTML element that contains the actual document. The HTML element contains the HEAD element (that contains the metadata) and the BODY element (that contains the content).
 
-The HTML element always has two children, a HEAD element that contains the document's metadata, and a BODY element that contains its content.
+# The Directive Elements
 
-## Metadata Directives
-
-The HEAD and BODY elements are normally thought of as trees of recursively nested child elements. In practice though, the HEAD actually only contains a flat list of elements that are essentially *directives*. The HEAD element uses HTML syntax, but could potentially be expressed as a simple hash of properties, something like this:
+The HTML element is a tree of recursively nested child elements, however there are no trees in the HEAD element. In practice, the head only contains a flat list of elements that are essentially *directives*. These *directive elements* use HTML syntax, but could potentially be expressed as a flat hash of simple properties, something like this:
 
 ```
 title: HTME Docs
@@ -15,7 +13,7 @@ ie_version: edge
 scale: 1
 ```
 
-The head ends with a list of zero or more elements, which are used to load CSS and JavaScript files before the body is parsed (the *installation*). The BODY element ends with a similar list, for loading resources after the body is parsed (the *augmentation*). In practice, only the guts of the body ever contains a tree of nested elements.
+The head ends with an optional list of directive elements for loading CSS and JavaScript files ahead of the body is parsed (the *installation*). The body ends with a similar list (the *augmentation*). In practice, only the guts of the body ever contains a tree of nested elements.
 
 ## The Engine
 
@@ -29,39 +27,39 @@ We want the elements to work like the engine (as simple containers that use HTML
 
 ## Element State
 
-Looking at a normal HTML element, a DIV for example, it basically has a tagname, zero or more attributes and zero or more children. Representing that as a Python class is simple. Each class has a unique name that can be used to represent the tagname, so we just need to give the class two properties, `attributes` (a dictionary that maps attribute names to values) and `children` (a list of child elements and text nodes, which are just strings).
+Looking at a normal HTML element, a DIV for example, it basically has a tagname, zero or more attributes and zero or more children. Representing that as a Python class is simple. Each class has a unique name that can be used to represent the tagname, so we just need to give the class two properties, `attributes` (a dictionary that maps attribute names to values) and `children` (a list of child elements and text nodes (which are just strings)).
 
 Void elements (like IMG, BR and LINK) are like normal elements, but without children.
 
-Special elements (comments and CDATA elements) do have children (normally just a text node), but not have attributes or tagnames.
+Special elements (comments and CDATA elements) do have children (normally just a text node), but do not have attributes or tagnames.
 
-Foreign elements (most SVG and MathML elements) have the same properties as a normal element (a tagname, attributes and children).
+Foreign elements (SVG and MathML elements) have the same properties as normal elements (a tagname, attributes and children).
 
-All four types of element (special, void, normal and foreign) are implemented as simple containers, needing no more than a name, a dict and a list to represent their state.
+All four of the abstract element types in HTME (*special*, *void*, *normal* and *foreign*) are implemented as simple containers, needing no more than a name, a dict and a list to represent their state.
 
 ## Element Methods
 
 For simple convenience, we extend all elements with `freeze` and `write` methods, which are explained elsewhere.
 
-As well as `freeze` and `write`, elements have a set of methods for mutating the element's internal containers, which are all implemented as overloaded operators. Which operators an elements has depends on which type of element it is.
+Elements have a set of methods for mutating the element's internal containers, which are all implemented as overloaded operators. Which operators an elements has depends on which type of element it is.
 
-There a two sets of operators, internally implemented as a pair of mixins. One mixin defines the operators for elements with attributes (like void elements). The other mixin defines the operators for elements with children (like special elements). Those elements that have attributes and children (like normal elements and foreign elements) simply use both mixins.
+There a two sets of operators (internally implemented as a pair of mixins). One set defines the operators for elements with attributes (like void elements). The other set defines the operators for elements with children (like special elements). Those elements that have attributes and children (like normal elements and foreign elements) simply use both sets of operators.
 
 ## The Hierarchy
 
-HTME defines four *abstract* element classes, one for each type of element (special, void, normal and foreign). Users do not interact with these classes directly, but being aware of them helps with understanding how the library works.
+The abstract class that an element's concrete class is derived from determines whether the element has a tagname or attributes or children, which of the two sets of operators it supports (which may be both), and the grammar it uses when it is rendered as HTML.
 
-The abstract class that an element's concrete class is derived from determines whether the element has a tagname or attributes or children, which of the two sets of operators it supports (or both), and the grammar it uses when it is rendered.
+Users do not really think about the abstract classes, as they only ever use the concrete classes (like `DIV` or `SECTION`) that all behave the way users expect from their knowledge of HTML. It is useful to quickly familiarize yourself with the abstract classes though, as it helps you understand how elements work.
 
 ### The `SpecialElement` Class
 
-The `SpecialElement` class only exists cover a couple of edge cases (comments and CDATA).
+The `SpecialElement` class only exists to cover a couple of edge cases (comments and CDATA).
 
-This class supports children (with the child operators), though these elements often only contain a single text node in practice.
+This class supports children (though these elements often only contain a single text node in practice).
 
 These elements have unique `opener` and `closer` attributes that define their opening and closing tags, and a rendered by simply concatenating the `opener`, the `children` and the `closer` together.
 
-Users only really need to know about the `Comment` and `CData` classes, which wrap their children in the appropriate opening and closing tags.
+Users only really need to know about the `Comment` and `CData` classes, which simply wrap their children in the appropriate opening and closing tags.
 
 ### The `VoidElement` Class
 
