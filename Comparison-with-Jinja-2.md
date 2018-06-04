@@ -1,5 +1,3 @@
-> Beautiful is better than ugly.
-
 Some people really like templating languages. HTME aims to be the best option for those who do not. This document will not make a case either way, but we still need to at least make a *comparison*. This example is taken from [the Jinja 2 homepage][1], a very popular templating language:
 
 ``` html
