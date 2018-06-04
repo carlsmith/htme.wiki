@@ -1,6 +1,6 @@
 # The HTME Tutorial
 
-These articles in this order form our tutorial.
+These articles (in this order) form our tutorial:
 
 - [Why HTME Exists](https://github.com/carlsmith/htme/wiki/Not-Another-HTML-Generator)
 - [Comparison: Jinja 2](https://github.com/carlsmith/htme/wiki/Comparison-with-Jinja-2)
