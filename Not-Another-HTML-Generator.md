@@ -2,9 +2,9 @@ There are many HTML code generators for Python, but none are very Pythonic. HTME
 
 ## The Language
 
-HTME is not a new language. It is pure Python.
+HTME is not a new language. There is no HTME compiler. It is just a Python library that implements the objects you need to use Python to define HTML.
 
-HTME has some novel features, but it is still familiar, object oriented Python. For example, you can extend the library by subclassing its elements (or the engine) and extending them with whatever functionality makes your life easier. The library bundles a small collection of *magic elements* to get you started.
+Using Python to define a domain specific dialect allows you to use the full power of Python in your document generators. It also makes it easy for library authors to implement OO features that would be complicated in a templating language. For example, you can extend HTME by subclassing its elements (or the engine) and extending them with whatever functionality makes your life easier.
 
 ## The Engine
 
