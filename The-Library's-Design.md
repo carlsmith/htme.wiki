@@ -1,4 +1,6 @@
-HTML documents have a doctype tag, followed by an HTML element that contains the document. The HTML element always has two children, a HEAD element that contains the document's metadata, and a BODY element that contains its content.
+HTML documents consist of a doctype tag, followed by an HTML element that contains the actual document.
+
+The HTML element always has two children, a HEAD element that contains the document's metadata, and a BODY element that contains its content.
 
 ## Metadata Directives
 
