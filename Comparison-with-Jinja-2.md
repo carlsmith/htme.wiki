@@ -15,5 +15,5 @@ With HTME, you will normally generate a lot of the document automatically, but t
 
 ``` python
 tree = Tree(TITLE(title)) # The Tree class defines an abstract container element
-tree *= UL(LI(A({'href': user.url}, user.username)) for user in users)
+tree *= UL(LI(Anchor(user.url, user.username)) for user in users)
 ```
