@@ -14,6 +14,8 @@ Some people really like templating languages. HTME aims to be the best option fo
 With HTME, you will normally generate a lot of the document automatically, but the element API is still flexible enough to do it manually. The previous Jinja 2 code could be written like this:
 
 ``` python
-tree = Tree(TITLE(title)) # The Tree class defines an abstract container element
+tree = Tree(TITLE(title))
 tree *= UL(LI(Anchor(user.url, user.username)) for user in users)
 ```
+
+Note: The `Tree` class implements a container element that does not have a tagname or attributes, only children (with the appropriate signature and operators).
