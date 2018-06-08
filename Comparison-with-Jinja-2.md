@@ -17,4 +17,4 @@ With HTME, you will normally generate a lot of the document automatically, but t
 Tree(TITLE(title), UL(LI(Anchor(user.url, user.username)) for user in users))
 ```
 
-Note: The `Tree` class implements a container element that does not have a tagname or attributes, only children (with the appropriate signature and operators).
+Note: The `Tree` class implements a container element that does not have a tagname or attributes, only children (with the appropriate signature and operators). When rendered, a tree just concatenates its children together.
