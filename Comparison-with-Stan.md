@@ -11,7 +11,7 @@ html [
         div ( _class = 'brevé', style = 'text-align: center') [
             span [ '''
                 As you can see, Brevé maps very
-		        directly to the final HTML output.
+                directly to the final HTML output.
             ''' ]
         ]
     ]
