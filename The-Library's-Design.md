@@ -13,7 +13,7 @@ ie_version: edge
 scale: 1
 ```
 
-The head ends with an optional list of directive elements for loading CSS and JavaScript files ahead of the body is parsed (the *installation*). The body ends with a similar list (the *augmentation*). In practice, only the guts of the body ever contains a tree of nested elements.
+The head ends with an optional list of directive elements for loading CSS and JavaScript files before the body is parsed (the *installation*). The body ends with a similar list (the *augmentation*). In practice, only the guts of the body ever contains a tree of nested elements.
 
 ## The Engine
 
