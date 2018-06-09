@@ -6,6 +6,7 @@ To learn to use HTME, read these articles (in this order):
 - [Why HTME Exists](https://github.com/carlsmith/htme/wiki/Not-Another-HTML-Generator)
 - [Comparison: Jinja 2](https://github.com/carlsmith/htme/wiki/Comparison-with-Jinja-2)
 - [Comparison: Stan](https://github.com/carlsmith/htme/wiki/Comparison-with-Stan)
+- [Comparison: Karrigell](https://github.com/carlsmith/htme/wiki/Comparison-with-Karrigell's-HTMLTags)
 - [Separating Concerns](https://github.com/carlsmith/htme/wiki/Separation-of-Concerns)
 - [The Library](https://github.com/carlsmith/htme/wiki/The-Library's-Design)
 - [The Engine](https://github.com/carlsmith/htme/wiki/The-Engine)
