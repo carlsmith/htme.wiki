@@ -14,4 +14,5 @@ To learn to use HTME, read these articles (in this order):
 - [The Freezers](https://github.com/carlsmith/htme/wiki/Freezing-Documents)
 - [Post Processing](https://github.com/carlsmith/htme/wiki/Post-Processing)
 - [Extending HTME](https://github.com/carlsmith/htme/wiki/Magic-Elements)
+- [Complete Example](https://github.com/carlsmith/htme/wiki/Complete-Example)
 - [The Source](https://github.com/carlsmith/htme/blob/master/htme.py)
