@@ -6,7 +6,7 @@ The `HTMLTags` module does not have a boilerplate generator (like the HTME engin
 
 Both libraries provide concrete element classes for all HTML elements (`DIV`, `SPAN` et cetera), but HTME is based on HTML5, and it supports inline SVG and MathML seamlessly too.
 
-Karrigell uses keywords for attributes (like Stan and friends). Karrigell makes you capitalize any attribute names that are invalid keyword arguments (Stan uses a leading underscore):
+Karrigell uses keywords for attributes (like Stan and friends), requiring you to remember and capitalize any attribute names that are invalid keyword arguments (Stan uses a leading underscore instead):
 
 ``` python
 DIV('bar', Class='title')
