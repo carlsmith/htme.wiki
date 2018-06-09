@@ -43,7 +43,11 @@ If `viewport` is `None`, no element is rendered, and if `viewport` is an element
 
 If `viewport` is `True` (the default), the element is constructed from the `scale`, `scalable`, `width`, `height`, `maximum_scale` and `minimum_scale` attributes automatically. If any of those six attributes are `None`, the corresponding subattribute is omitted from the element. Otherwise, the subattribute uses the value provided, which should be a string.
 
-The `scalable`, `height`, `maximum_scale` and `minimum_scale` attributes all default to `None`, so are omitted by default. The `scale` attribute defaults to `1` and `width` defaults to `device-width`, which is what you normally want:
+The `scalable`, `height`, `maximum_scale` and `minimum_scale` attributes all default to `None`, so are omitted by default.
+
+The `scale` attribute (which maps to the `initial-scale` subattribute) defaults to `1`, and `width` defaults to `device-width`.
+
+You normally just leave all of the viewport attributes alone, and let the engine generate its recommended default element automatically:
 
 ``` html
 <meta content="width=device-width, initial-scale=1" name="viewport">
