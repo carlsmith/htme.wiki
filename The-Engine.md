@@ -36,11 +36,11 @@ The engine has eight attributes that can be set to `None`, an element or a strin
 - `manifest = None` The optional web manifest META element, or the value of its `href` attribute.
 - `favicon = None` The optional favicon META element, or the value of its `href` attribute.
 
-### The Directive Element Arrays...
+### The Directive Element Arrays
 
 The engine has three attributes that are flat lists of elements (`installation`, `augmentation` and `icons`), which are all empty by default. They are used to define list of directive elements in the HEAD and BODY and are documented in more detail below.
 
-### The Viewport Attributes...
+### The Viewport Attributes
 
 The viewport META tag sets the initial scale, maximum and minimum scale, scalability, height and width of the viewport. It is a complicated element, but important, as it helps mobile devices to render pages correctly.
 
