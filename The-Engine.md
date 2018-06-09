@@ -23,6 +23,8 @@ The engine has three miscellaneous attributes:
 
 The engine has three attributes (named `html_attributes`, `head_attributes` and `body_attributes`), which all default to empty dictionaries. The dictionaries contain any attributes that should be added to the corresponding boilerplate element.
 
+Note: As already mentioned, the engine has a `lang` attribute that sets the corresponding `lang` attribute of the HTML element (if `lang` is not `None`). In the case of a collision, the engine's `lang` attribute overrides any `lang` attribute in the `html_attributes` dictionary.
+
 ### The Expandable Directive Element Attributes
 
 The engine has eight attributes that can be set to `None`, an element or a string. If the value is `None`, the element is omitted from the output. If the value is an element, the element is used directly. If the value is a string, it is used to generate the element automatically.
