@@ -17,9 +17,7 @@ The head ends with an optional list of directive elements for loading CSS and Ja
 
 ## The Engine
 
-The `Engine` class is used to generate documents. It has a `tree` attribute that is used to define the guts of the body, and another twenty or so attributes that *configure* the document.
-
-Most of the engine's attributes have common defaults, so you can usually configure it to generate a complex HTML5 document in a four or five lines of code, with only the guts of the body left to define. The engine also ensures that all of the directive elements are rendered in the correct order (as recommended by the HTML5 Boilerplate Project).
+The `Engine` class is used to generate documents. It has a `tree` attribute that is used to define the guts of the body, and another twenty or so attributes that configure the boilerplate. The engine also ensures that all of the directive elements are rendered in the correct order (as recommended by the HTML5 Boilerplate Project).
 
 ## The Elements
 
@@ -33,33 +31,25 @@ Void elements (like IMG, BR and LINK) are like normal elements, but without chil
 
 Special elements (comments and CDATA elements) do have children (normally just a text node), but do not have attributes or tagnames.
 
-Foreign elements (SVG and MathML elements) have the same properties as normal elements (a tagname, attributes and children).
-
-All four of the abstract element types in HTME (*special*, *void*, *normal* and *foreign*) are implemented as simple containers, needing no more than a name, a dict and a list to represent their state.
+Foreign elements (SVG and MathML elements) have the same properties as normal elements (a tagname, attributes and children), they just use slightly different grammar when rendered.
 
 ## Element Methods
 
 For simple convenience, we extend all elements with `freeze` and `write` methods, which are explained elsewhere.
 
-Elements have a set of methods for mutating the element's internal containers, which are all implemented as overloaded operators. Which operators an elements has depends on which type of element it is.
+Elements have a set of operators. Which operators an elements has depends on which type of element it is.
 
-There a two sets of operators (internally implemented as a pair of mixins). One set defines the operators for elements with attributes (like void elements). The other set defines the operators for elements with children (like special elements). Those elements that have attributes and children (like normal elements and foreign elements) simply use both sets of operators.
-
-## The Hierarchy
-
-The abstract class that an element's concrete class is derived from determines whether the element has a tagname or attributes or children, which of the two sets of operators it supports (which may be both), and the grammar it uses when it is rendered as HTML.
-
-Users do not really think about the abstract classes, as they only ever use the concrete classes (like `DIV` or `SECTION`) that all behave the way users expect from their knowledge of HTML. It is useful to quickly familiarize yourself with the abstract classes though, as it helps you understand how elements work.
+There a two sets of operators, internally implemented as a pair of mixins. One mixin defines the operators for working with attributes. The other mixin defines the operators for working with children. Those elements that have attributes and children (like normal elements and foreign elements) simply use both mixins.
 
 ### The `SpecialElement` Class
 
 The `SpecialElement` class only exists to cover a couple of edge cases (comments and CDATA).
 
-This class supports children (though these elements often only contain a single text node in practice).
+This class supports children.
 
-These elements have unique `opener` and `closer` attributes that define their opening and closing tags, and a rendered by simply concatenating the `opener`, the `children` and the `closer` together.
+These elements have unique `opener` and `closer` attributes that define their opening and closing tag.
 
-Users only really need to know about the `Comment` and `CData` classes, which simply wrap their children in the appropriate opening and closing tags.
+When these elements are rendered, we simply concatenate the `opener`, the `children` and the `closer` together.
 
 ### The `VoidElement` Class
 
@@ -97,6 +87,8 @@ The class uses this template when it has no children: `<tagname attributes/>`
 The *concrete* element classes (`DIV`, `ASIDE`, `RECT`, `CIRCLE` et cetera) are the classes you actually create instances of (abstract classes only exist to be inherited from).
 
 All of the concrete element classes inherit from exactly one abstract class, and none of the concrete element classes implement anything beyond their tagname. Each of their bodies just contains a pass statement, so they inherit all of their functionality from their abstract class.
+
+## Summary
 
 Now that you understand how the abstract classes work, you no longer need to think about them. In practice, you always use the concrete element classes, which are intuitive. You just naturally never want to append children to a BR or LINK tag, or assign attributes to a comment. Each element will do the things you naturally want it to do, and raise appropriate errors if you try something irrational.
 
