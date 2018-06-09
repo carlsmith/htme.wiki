@@ -21,7 +21,7 @@ The engine has three miscellaneous attributes:
 
 ### The Attribute Dicts for the Three Main Boilerplate Elements
 
-The engine has three attributes (`html_attributes`, `head_attributes` and `body_attributes`), which all default to empty dictionaries. These are used to add attributes to the HTML, HEAD and BODY elements.
+The engine has three attributes (named `html_attributes`, `head_attributes` and `body_attributes`), which all default to empty dictionaries. The dictionaries contain any attributes that should be added to the corresponding boilerplate element.
 
 ### The Expandable Directive Element Attributes
 
