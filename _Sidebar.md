@@ -1,7 +1,8 @@
 # The HTME Tutorial
 
-These articles (in this order) form our tutorial:
+To learn to use HTME, read these articles (in this order):
 
+- [The README](https://github.com/carlsmith/htme/blob/master/README.md)
 - [Why HTME Exists](https://github.com/carlsmith/htme/wiki/Not-Another-HTML-Generator)
 - [Comparison: Jinja 2](https://github.com/carlsmith/htme/wiki/Comparison-with-Jinja-2)
 - [Comparison: Stan](https://github.com/carlsmith/htme/wiki/Comparison-with-Stan)
@@ -12,4 +13,4 @@ These articles (in this order) form our tutorial:
 - [The Tree](https://github.com/carlsmith/htme/wiki/The-Tree)
 - [The Freezers](https://github.com/carlsmith/htme/wiki/Freezing-Documents)
 - [Post Processing](https://github.com/carlsmith/htme/wiki/Post-Processing)
-- [Customizing HTME](https://github.com/carlsmith/htme/wiki/Magic-Elements)
+- [Extending HTME](https://github.com/carlsmith/htme/wiki/Magic-Elements)
