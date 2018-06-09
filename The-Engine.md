@@ -13,7 +13,8 @@ The engine has three miscellaneous attributes:
 - `lang = "en"` A required [ISO 639-1 language code][1] that is used for the HTML element's
   `lang` attribute, unless this attribute is set to `None`, in which case it does nothing.
 - `freezer = {}` The engine's freezer. This should be a dictionary (which is used directly),
-  or another object with a freezer (an element or another engine instance) (which is copied).
+  or another object with a freezer (an element or another engine instance), in which case,
+  the object's freezer is shallow copied (they are flat in practice anyway).
 - `tree = Tree()` The tree used to define the guts of the body.
 
 [1]: https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes
