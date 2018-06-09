@@ -4,7 +4,7 @@ The engine has a `tree` attribute, which refers to an initially empty instance o
 
 ## Operators
 
-The operators work with engines (just like elements and slices), operating on the `tree`. For example, the following code creates an engine, then appends three empty DIVs to its tree:
+You can use operators on an instance of the engine (just like you can with elements and slices), in this case, operating on the `tree`. For example, the following code creates an engine, then appends three empty DIVs to its tree:
 
 ``` python
 doc = Engine()
@@ -16,17 +16,4 @@ Note: When passing empty elements as children (to a constructor or operator), yo
 ``` python
 doc = Engine()
 doc *= DIV, DIV, DIV
-```
-
-## Limitations
-
-You cannot operate on the tree’s attributes (it does not have any). Similarly, you cannot operate on the children of a void element. You do not need to remember these restrictions though, as you will not normally attempt irrational operations, like appending a child to a BR element. Even if you did, the exceptions would be logical:
-
-```
->>> br = BR()
->>> br *= P
-Traceback (most recent call last):
-  File "docs.py", line 2, in <module>
-    br *= P
-TypeError: unsupported operand type(s) for *=: 'BR' and 'P'
 ```
