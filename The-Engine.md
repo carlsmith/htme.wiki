@@ -1,4 +1,4 @@
-The engine constructs an entire HTML5 document (except the guts of the body), based on the values of about twenty attributes. The attributes have sensible defaults, so you do not normally need to interact with many of them. They are all documented here, just so you are aware of what is available.
+The engine generates boilerplate, based on the values of its attributes. They are all documented here, just so you are aware of what is available, though you will only need to use a handful normally.
 
 Note: The engine's constructor has no required arguments, but can take any of the engine's attributes as keyword arguments.
 
