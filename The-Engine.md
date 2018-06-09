@@ -41,7 +41,7 @@ The engine has a `viewport` attribute, which defaults to `True`.
 
 If `viewport` is `None`, no element is rendered, and if `viewport` is an element, the element is used directly.
 
-If `viewport` is `True` (the default), the element is constructed from the `scale`, `scalable`, `width`, `height`, `maximum_scale` and `minimum_scale` attributes automatically. If any of those six attributes are `None`, the corresponding subattribute is omitted from the element. Otherwise, the subattribute uses the value provided, which should be a string.
+If `viewport` is `True` (the default), the element is constructed from the `scale`, `scalable`, `width`, `height`, `maximum_scale` and `minimum_scale` attributes automatically. If any of those six attributes are `None`, the corresponding subattribute is omitted from the element. Otherwise, the subattribute uses the value you provide.
 
 The `scalable`, `height`, `maximum_scale` and `minimum_scale` attributes all default to `None`, so are omitted by default.
 
