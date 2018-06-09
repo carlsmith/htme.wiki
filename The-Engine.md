@@ -63,8 +63,4 @@ There are helper methods (`install`, `uninstall`, `augment` and `unaugment`) tha
 
 ### The Icons
 
-The `icons` attribute works just like the installation and augmentation lists, but it contains elements that load favicons and *mobicons* (our name for Apple Touch Icons) with different sizes, which are used on the home screens of iOS and Android devices, new tab pages et cetera.
-
-## Rendering
-
-Rendering an instance of the engine is no different to rendering elements: The current state of the object is represented using HTML syntax. The object being rendered is never mutated by the rendering process.
+The `icons` attribute is a list that works exactly like the installation and augmentation lists. It contains elements that load favicons and *mobicons* (our name for Apple Touch Icons) with different sizes, which are used on the home screens of iOS and Android devices, new tab pages et cetera.
