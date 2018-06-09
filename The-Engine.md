@@ -61,7 +61,7 @@ The engine has `installation` and `augmentation` attributes, which are both list
 
 There are helper methods (`install`, `uninstall`, `augment` and `unaugment`) that make the installation and augmentation easier to manage, and *magic element classes* (`Style` and `Logic`) that make it easier to define the individual elements that go in the lists.
 
-### The Icons List
+### The Icons
 
 The `icons` attribute works just like the installation and augmentation lists, but it contains elements that load favicons and *mobicons* (our name for Apple Touch Icons) with different sizes, which are used on the home screens of iOS and Android devices, new tab pages et cetera.
 
