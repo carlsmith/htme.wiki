@@ -1,33 +1,60 @@
-The engine constructs all of the boilerplate and *directive elements*, based on the state of its attributes. The attributes have sensible defaults, so you normally only need to interact with a few of them to configure an engine to generate a particular document.
+The engine constructs an entire HTML5 document (except the guts of the body), based on the values of about twenty attributes. The attributes have sensible defaults, so you do not normally need to interact with many of them.
 
 The engine's constructor has no required arguments, but can take any of the engine's attributes as keyword arguments.
 
-This is a list of the main directive attributes, their defaults and short descriptions:
+## The Engine Attributes
 
-``` python
-lang = 'en'            # required ISO 639-1 language code string
-charset = 'utf-8'      # required character encoding string
-ie_version = 'edge'    # X-UA-Compatible element or IE version string
-title = ''             # the required title element or its content string
-author = None          # the required author element or attribute string
-description = None     # the required description element or attribute string
-favicon = None         # the required favicon element or URL attribute
-manifest = None        # the optional web manifest element or URL attribute
-icons = []             # zero or more optional favicon and mobicon elements
-installation = []      # zero or more optional HEAD resource-loading elements
-augmentation = []      # zero or more optional BODY resource-loading elements
-html_attributes = {}   # optional hash of extra HTML element attributes
-head_attributes = {}   # optional hash of HEAD element attributes
-body_attributes = {}   # optional hash of BODY element attributes
+This section summarizes all the engine's attributes, which can be grouped by the way they work.
+
+### The Miscellaneous Attributes
+
+The engine has three miscellaneous attributes:
+
+- `lang = "en"` A required [ISO 639-1 language code][1] that is used for the HTML element's
+  `lang` attribute, unless this attribute is set to `None`, in which case it does nothing.
+- `freezer = {}` The engine's freezer. This should be a dictionary (which is used directly),
+  or another object with a freezer (an element or another engine instance) (which is copied).
+- `tree = Tree()` The tree used to define the guts of the body.
+
+[1]: https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes
+
+### The Attribute Dicts for the Three Main Boilerplate Elements
+
+The engine has three attributes (`html_attributes`, `head_attributes` and `body_attributes`), which all default to empty dictionaries. These are used to add attributes to the HTML, HEAD and BODY elements.
+
+### The Expandable Directive Element Attributes
+
+The engine has eight attributes that can be set to `None`, an element or a string. If the value is `None`, the element is omitted from the output. If the value is an element, the element is used directly. If the value is a string, it is used to generate the element automatically.
+
+- `charset = "utf-8"` The required charset META element, or its character encoding.
+- `ie_version = "edge"` The optional X-UA-Compatible META element, or the value of the `ie`
+  subattribute of its `content` attribute.
+- `base = None` The optional BASE element, or its `href` attribute.
+- `title = ""` The required title element, or its content.
+- `author = None` The optional author META tag, or the value of its `content` attribute. 
+- `description = None` The optional description META element, or the value of its `content` attribute.
+- `manifest = None` The optional web manifest META element, or the value of its `href` attribute.
+- `favicon = None` The optional favicon META element, or the value of its `href` attribute.
+
+# The Directive Element Arrays...
+
+The engine has three attributes that are flat lists of elements (`installation`, `augmentation` and `icons`), which are all empty by default. They are used to define list of directive elements in the HEAD and BODY and are documented in more detail below.
+
+# The Viewport Attributes...
+
+The viewport META tag sets the initial scale, maximum and minimum scale, scalability, height and width of the viewport. It is a complicated element, but important, as it helps mobile devices to render pages correctly.
+
+The engine has a `viewport` attribute, which defaults to `True`.
+
+If `viewport` is `None`, no element is rendered, and if `viewport` is an element, the element is used directly.
+
+If `viewport` is `True` (the default), the element is constructed from the `scale`, `scalable`, `width`, `height`, `maximum_scale` and `minimum_scale` attributes automatically. If any of those six attributes are `None`, the corresponding subattribute is omitted from the element. Otherwise, the subattribute uses the value provided, which should be a string.
+
+The `scalable`, `height`, `maximum_scale` and `minimum_scale` attributes all default to `None`, so are omitted by default. The `scale` attribute defaults to `1` and `width` defaults to `device-width`, which is what you normally want:
+
+``` html
+<meta content="width=device-width, initial-scale=1" name="viewport">
 ```
-
-## Optional Elements and their Directive Values
-
-The attributes that correspond to *optional* directive elements (`charset`, `ie_version`, `base`, `author`, `description` and `manifest`) can be set to one of three value types:
-
-- Null: If the value is `None`, the corresponding element is omitted from the doc entirely.
-- String: If the value is a string, the element is constructed automatically using the value.
-- Element: If the value is an instance of an `Element` subclass, that element is used directly.
 
 ## The Installation & Augmentation
 
@@ -35,38 +62,10 @@ The *installation* is our term for the LINK and SCRIPT tags at the end of the HE
 
 There are helper methods (`install`, `uninstall`, `augment` and `unaugment`) that make the installation and augmentation easier to manage, and *magic element classes* (`Style` and `Logic`) that make it easier to define the individual elements.
 
-## The Lists of Elements
+## The Icons List
 
-The `installation`, `augmentation` and `icons` attributes are each a list of elements. There are magic classes to help with creating and removing the elements in these lists.
-
-## The Hashes of Attributes
-
-The `html_attributes`, `head_attributes` and `body_attributes` attributes are each dictionaries of attributes to add to the HTML, HEAD and BODY elements when the engine creates them automatically.
-
-Note: The `lang` attribute is set on the HTML element (unless its value is currently `None`).
-
-## The Viewport Attributes
-
-The remaining attributes are used to configure the viewport element (which has many subattributes, making it a bit more complicated than the other directive elements).
-
-As with all similar directive attributes, if `viewport` is `None`, no viewport element is included in the output, and if `viewport` is an instance of an `Element` subclass, the element is used directly. However, if `viewport` is `True` (the default), the element is constructed automatically from the `scale`, `scalable`, `minimum_scale`, `maximum_scale`, `width` and `height` attributes:
-
-``` python
-viewport = True
-scale = 1
-scalable = None
-minimum_scale = None
-maximum_scale = None
-width = 'device-width'
-height = None
-```
-
-Based on those defaults, the engine will generate this element for configuring the viewport:
-
-``` html
-<meta content="width=device-width, initial-scale=1" name="viewport">
-```
+The `icons` attribute works just like the installation and augmentation lists, but it contains elements that load favicons and *mobicons* (our name for Apple Touch Icons) with different sizes, which are used on the home screens of iOS and Android devices, new tab pages et cetera.
 
 ## Rendering
 
-Rendering an instance of the engine is no different to rendering elements: Rendering converts the state of the object into HTML. It *never mutates the object being rendered*.
+Rendering an instance of the engine is no different to rendering elements: The current state of the object is represented using HTML syntax. The object being rendered is never mutated by the rendering process.
