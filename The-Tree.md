@@ -2,8 +2,6 @@ The `Tree` class implements a container element (with children, but no tag name 
 
 The engine has a `tree` attribute, which refers to an initially empty instance of `Tree`.
 
-Whenever an engine instance is rendered or frozen, its `__repr__` method builds the document from the directive attributes and the `tree` attribute. The tree defines the guts of the document's BODY element.
-
 ## Operators
 
 The operators work with engines (just like elements and slices), operating on the `tree`. For example, the following code creates an engine, then appends three empty DIVs to its tree:
