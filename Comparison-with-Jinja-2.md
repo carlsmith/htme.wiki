@@ -9,8 +9,6 @@ Some people really like templating languages. HTME aims to be the best option fo
 </ul>
 ```
 
-[1]: http://jinja.pocoo.org/docs/2.10
-
 With HTME, you will normally generate a lot of the document automatically, but the element API is still flexible enough to do it manually. The previous Jinja 2 code could be written like this:
 
 ``` python
@@ -19,6 +17,7 @@ Tree(TITLE(title), UL(LI(Anchor(user.url, user.username)) for user in users))
 
 Note: The `Tree` class implements a container element that does not have a tagname or attributes, only children (with the appropriate signature and operators). When rendered, a tree just concatenates its children together.
 
-Note: The `Anchor` class is *magic*. Magic elements have names that contain lowercase letters (standard elements do not). Magic elements subclass standard elements to implement non-standard signatures (as with `Anchor`) or other functionality. See [the Extending HTME article][1] for more information.
+Note: The `Anchor` class is *magic*. Magic elements have names that contain lowercase letters (standard elements do not). Magic elements subclass standard elements to implement non-standard signatures (as with `Anchor`) or other functionality. See [the Magic Elements article][2] for more information.
 
-[1]: https://github.com/carlsmith/htme/wiki/Magic-Elements
+[1]: http://jinja.pocoo.org/docs/2.10
+[2]: https://github.com/carlsmith/htme/wiki/Magic-Elements
