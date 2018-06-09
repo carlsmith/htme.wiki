@@ -1,10 +1,6 @@
-The engine constructs an entire HTML5 document (except the guts of the body), based on the values of about twenty attributes. The attributes have sensible defaults, so you do not normally need to interact with many of them.
+The engine constructs an entire HTML5 document (except the guts of the body), based on the values of about twenty attributes. The attributes have sensible defaults, so you do not normally need to interact with many of them. They are all documented here, just so you are aware of what is available.
 
-The engine's constructor has no required arguments, but can take any of the engine's attributes as keyword arguments.
-
-## The Engine Attributes
-
-This section summarizes all the engine's attributes, which can be grouped by the way they work.
+Note: The engine's constructor has no required arguments, but can take any of the engine's attributes as keyword arguments.
 
 ### The Miscellaneous Attributes
 
@@ -21,9 +17,9 @@ The engine has three miscellaneous attributes:
 
 ### The Attribute Dicts for the Three Main Boilerplate Elements
 
-The engine has three attributes (named `html_attributes`, `head_attributes` and `body_attributes`), which all default to empty dictionaries. The dictionaries contain any attributes that should be added to the corresponding boilerplate element.
+The engine has `html_attributes`, `head_attributes` and `body_attributes` properties, which all default to empty dictionaries. The dictionaries contain any attributes that should be added to the corresponding boilerplate element (HTML, HEAD and BODY respectively).
 
-Note: As already mentioned, the engine has a `lang` attribute that sets the corresponding `lang` attribute of the HTML element (if `lang` is not `None`). In the case of a collision, the engine's `lang` attribute overrides any `lang` attribute in the `html_attributes` dictionary.
+Edge Case: As already mentioned, the engine has a `lang` attribute that sets the corresponding `lang` attribute of the HTML element (if `lang` is not `None`). In the case of a collision, the engine's `lang` attribute would override any `lang` attribute in the `html_attributes` dictionary.
 
 ### The Expandable Directive Element Attributes
 
