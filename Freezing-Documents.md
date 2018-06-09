@@ -26,5 +26,3 @@ from <docs module> import docs
 Freezers also make it possible to generate sets of similar pages with very little extra work (often in a simple loop, as shown in the Complete Example in the wiki).
 
 Note: Each element also has a freezer, which has exactly the same API as the engine freezer (storing the current state of the element as HTML).
-
-Also see the Post Processing wiki page, which explains how to use frozen docs.
