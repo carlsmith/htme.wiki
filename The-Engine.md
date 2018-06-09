@@ -36,11 +36,11 @@ The engine has eight attributes that can be set to `None`, an element or a strin
 - `manifest = None` The optional web manifest META element, or the value of its `href` attribute.
 - `favicon = None` The optional favicon META element, or the value of its `href` attribute.
 
-# The Directive Element Arrays...
+### The Directive Element Arrays...
 
 The engine has three attributes that are flat lists of elements (`installation`, `augmentation` and `icons`), which are all empty by default. They are used to define list of directive elements in the HEAD and BODY and are documented in more detail below.
 
-# The Viewport Attributes...
+### The Viewport Attributes...
 
 The viewport META tag sets the initial scale, maximum and minimum scale, scalability, height and width of the viewport. It is a complicated element, but important, as it helps mobile devices to render pages correctly.
 
@@ -56,13 +56,13 @@ The `scalable`, `height`, `maximum_scale` and `minimum_scale` attributes all def
 <meta content="width=device-width, initial-scale=1" name="viewport">
 ```
 
-## The Installation & Augmentation
+### The Installation & Augmentation
 
 The *installation* is our term for the LINK and SCRIPT tags at the end of the HEAD element that load any CSS and JavaScript resources that should be installed before the page is rendered. The *augmentation* is how we describe the similar resource elements that are appended to the BODY.
 
 There are helper methods (`install`, `uninstall`, `augment` and `unaugment`) that make the installation and augmentation easier to manage, and *magic element classes* (`Style` and `Logic`) that make it easier to define the individual elements.
 
-## The Icons List
+### The Icons List
 
 The `icons` attribute works just like the installation and augmentation lists, but it contains elements that load favicons and *mobicons* (our name for Apple Touch Icons) with different sizes, which are used on the home screens of iOS and Android devices, new tab pages et cetera.
 
