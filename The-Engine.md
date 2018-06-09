@@ -53,15 +53,13 @@ You normally just leave all of the viewport attributes alone, and let the engine
 <meta content="width=device-width, initial-scale=1" name="viewport">
 ```
 
-### The Directive Element Arrays
+### The Installation & Augmentation
 
-The engine has three attributes that are flat lists of elements (`installation`, `augmentation` and `icons`), which are all empty by default. They are used to define lists of directive elements in the HEAD and BODY.
+The *installation* is our term for the LINK and SCRIPT tags at the end of the HEAD element that load any CSS and JavaScript resources that should be installed before the body is parsed. The *augmentation* is how we describe the similar resource elements that are appended to the body, loading resources after the body is parsed.
 
-### The Installation & Augmentation Lists
+The engine has `installation` and `augmentation` attributes, which are both lists of elements.
 
-The *installation* is our term for the LINK and SCRIPT tags at the end of the HEAD element that load any CSS and JavaScript resources that should be installed before the page is rendered. The *augmentation* is how we describe the similar resource elements that are appended to the BODY.
-
-There are helper methods (`install`, `uninstall`, `augment` and `unaugment`) that make the installation and augmentation easier to manage, and *magic element classes* (`Style` and `Logic`) that make it easier to define the individual elements.
+There are helper methods (`install`, `uninstall`, `augment` and `unaugment`) that make the installation and augmentation easier to manage, and *magic element classes* (`Style` and `Logic`) that make it easier to define the individual elements that go in the lists.
 
 ### The Icons List
 
