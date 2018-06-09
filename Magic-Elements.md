@@ -6,7 +6,7 @@ class Bullets(UL):
     def __init__(self, *signature):
 
         self.attributes, children = self.signature(signature)
-        self.children = Children(LI(child) for child in children)
+        self.children = Nodes(LI(child) for child in children)
 
 Bullets("Coffee", "Tea", "Milk")
 ```
