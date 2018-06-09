@@ -18,3 +18,7 @@ Tree(TITLE(title), UL(LI(Anchor(user.url, user.username)) for user in users))
 ```
 
 Note: The `Tree` class implements a container element that does not have a tagname or attributes, only children (with the appropriate signature and operators). When rendered, a tree just concatenates its children together.
+
+Note: The `Anchor` class is *magic*. Magic elements have names that contain lowercase letters (standard elements do not). Magic elements subclass standard elements to implement non-standard signatures (as with `Anchor`) or other functionality. See [the Extending HTME article][1] for more information.
+
+[1]: https://github.com/carlsmith/htme/wiki/Magic-Elements
