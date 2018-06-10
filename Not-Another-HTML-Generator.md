@@ -14,6 +14,6 @@ A unique and obvious advantage that HTME offers over other libraries is that it 
 
 - Stay DRY and reuse state across similar documents and DOM fragments.
 
-A demonstrated in [the Complete Example][1], you can *freeze* the current state of the engine or any element as a string, allowing you to reuse the state. For example, you could set up an engine with the state that is common to a number of webpages, and then in a loop, mutate the properties that change from page to page, freezing the current state at the end of each iteration. You can then simply import the engine instance from the module you defined your webpages in, making all of them readily available (with an optional post-processor (based on `str.format`) for good measure).
+A demonstrated in [the Complete Example][1], you can *freeze* the current state of the engine or any element as a string, allowing you to reuse the state. For example, you could set up the engine with some state that is common to a number of webpages, and then in a loop, mutate the details that change from page to page, freezing the current state at the end of each iteration. You can then simply import the engine instance from the module you defined your webpages in, making all of them readily available (with an optional post-processor (based on `str.format`) for good measure).
 
 [1]: https://github.com/carlsmith/htme/wiki/Complete-Example
