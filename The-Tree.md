@@ -4,7 +4,7 @@ The engine has a `tree` attribute, which refers to an initially empty instance o
 
 ## Operators
 
-You can use operators on an instance of the engine (just like you can with elements and slices), in this case, operating on the `tree`. For example, the following code creates an engine, then appends three empty DIVs to its tree:
+You can use operators on an instance of the engine (just like you can with elements and slices). The operators work as normal, and operate on the `tree`. For example, the following code creates an engine, then appends three empty DIVs to its tree:
 
 ``` python
 doc = Engine()
