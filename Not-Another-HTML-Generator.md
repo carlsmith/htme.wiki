@@ -8,7 +8,7 @@ HTME is a domain specific dialect of Python, meaning you have the full power of 
 
 ## The Elements
 
-- HTME is a domain specific dialect.
+- HTME is a new domain specific dialect.
 
 The library implements a complete collection of custom element classes (covering HTML5, SVG and MathML) that implement flexible signatures and overloaded operators that allow you to express and mutate DOM trees in an elegant and intuitive way.
 
