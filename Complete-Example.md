@@ -1,4 +1,4 @@
-This (real) example freezes four simple subpages (for handling auth errors, 404 errors etc):
+This code example is the entire content of a module, taken from a real project. It freezes four simple webpages (for handling auth errors, 404 errors etc):
 
 ``` python
 from htme import *
@@ -43,3 +43,10 @@ for key, subpage in subpages.items():
     error_span /= subpage["type"]
     message_paragraph /= subpage["body"]
     docs.freeze(key)
+```
+
+You could now import `docs` from the module above, and then do stuff like this (which retrieves a copy of one of the frozen docs, interpolating the URL in the process):
+
+``` python
+docs("login", URL=get_login_url())
+```
