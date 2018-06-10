@@ -12,8 +12,8 @@ The library implements a complete collection of custom element classes (covering
 
 A unique and obvious advantage that HTME offers over other libraries is that it generates most of the document from user friendly attributes (like `title`, `author` and `scale`). You only need to build the guts of the BODY element (the *tree*) manually.
 
-- Stay DRY when you need a bunch of similar documents. HTME only needs a few extra lines of code.
+- Stay DRY and reuse state across similar elements and documents.
 
-A demonstrated in [the Complete Example][1]), you can *freeze* the current state of the engine (or any element) as a string. This allows you to set the state that is common to a number of docs you want to create, and then in a loop, mutate the properties that change from doc to doc, freezing the current state at the bottom of the loop. You can then simply import the engine instance from the module you defined your docs in, making all of your docs readily available (with an optional post-processor (based on `str.format`) built in).
+A demonstrated in [the Complete Example][1]), you can *freeze* the current state of the engine (or any element) as a string. This allows you to set the state that is common to a number of docs (or elements), and then in a loop, mutate the properties that change from doc to doc (or element ot element), freezing the current state at the end of each iteration. You can then simply import the engine instance from the module you defined your docs in, making all of them readily available (with an optional post-processor (based on `str.format`) for good measure).
 
 [1]: https://github.com/carlsmith/htme/wiki/Complete-Example
